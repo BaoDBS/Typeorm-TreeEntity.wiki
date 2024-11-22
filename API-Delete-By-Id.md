@@ -4,7 +4,7 @@
 # Request
 * **URL**: {{API Endpoint}}/building/:id
 * **HTTP Method**: DELETE
-## Body
+* ## Body
 * None
 
 ## Example
@@ -13,7 +13,7 @@
 > `
 # Response success
 
-## Body
+* ## Body
 > `
 > {
 >     "result": true
