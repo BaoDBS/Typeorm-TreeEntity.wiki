@@ -1,47 +1,45 @@
 # Intended use
-Get building and location information
+* Get by id
 
 # Request
 * **URL**: {{API Endpoint}}/building/:id
 * **HTTP Method**: GET
-## Body
-* The case when creating a building (root node)
-`{
-    "buildingName": "A"
-}`
-* The case of creating a location as a descendant of a building (root node)
-`
-{
-   "locationName": "Level 1",
-   "locationNumber": "A-01",
-   "area": "120.110 m2",
-   "parentNameBuilding": "A"
-}
-`
-* The case when creating a position that is a descendant of another position
-`
-{
-    "locationName": "Level 1 Lobby",
-    "locationNumber": "A-01-Lobby",
-    "area": "200.111 m2",
-    "parentNumberLocation": "A-01"
-}
-`
+* ## Body
+* None
+
 ## Example
-`
-{
-   "locationName": "Level 1",
-   "locationNumber": "A-01",
-   "area": "120.110 m2",
-   "parentNameBuilding": "A"
-}
-`
+> `
+> {{API Endpoint}}/building/1
+> `
 # Response success
 
-## Body
-`
-{
-    "result": true
-}
-`
+* ## Body
+>  `
+> {
+>     "id": 3,
+>     "locationName": "Level 1 Lobby2",
+>     "locationNumber": "A-01-Lobby2",
+>     "area": "120.110 m2"
+> }
+>  `
 # Response error
+##  HTTP Status Code 400
+* ### id does not exist
+> `
+> {
+>     "message": {
+>         "code": "ID_DOES_NOT_EXIST",
+>         "message": "id does not exist"
+>     }
+> }
+> `
+## HTTP Status Code500
+* ### INTERNAL_SERVER_ERROR
+> `
+> {
+>     "message": {
+>         "code": "INTERNAL_SERVER_ERROR",
+>         "message": "INTERNAL_SERVER_ERROR"
+>     }
+> }
+> `
