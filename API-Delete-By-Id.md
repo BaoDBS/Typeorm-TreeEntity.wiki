@@ -21,6 +21,12 @@
 > `
 # Response error
 ##  HTTP Status Code 400
+* ### id is not a number
+`{`
+    `"message": "Validation failed (numeric string is expected)",`
+    `"error": "Bad Request",`
+    `"statusCode": 400`
+`}`
 * ### id does not exist
 > `
 > {
@@ -30,7 +36,7 @@
 >     }
 > }
 > `
-## HTTP Status Code500
+## HTTP Status Code 500
 * ### INTERNAL_SERVER_ERROR
 > `
 > {
