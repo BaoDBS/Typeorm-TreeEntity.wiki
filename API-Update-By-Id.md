@@ -21,8 +21,16 @@
 >     "result": true
 > }
 > `
+
 # Response error
 ##  HTTP Status Code 400
+* ### id is not a number
+`{`
+    `"message": "Validation failed (numeric string is expected)",`
+    `"error": "Bad Request",`
+    `"statusCode": 400`
+`}`
+
 * ### id does not exist
 > `
 > {
@@ -34,22 +42,20 @@
 > `
 
 * ### Body invalid
-`
-  
 
 
 
-     {"message": [
-        "locationName must be a string",
-        "locationName should not be empty",
-        "locationNumber must be a string",
-        "locationNumber should not be empty"
-    ],
-    "error": "Bad Request",
-    "statusCode": 400 
-     }
+>      {
+>       "message": [
+>         "locationName must be a string",
+>         "locationName should not be empty",
+>         "locationNumber must be a string",
+>         "locationNumber should not be empty"
+>     ],
+>     "error": "Bad Request",
+>     "statusCode": 400 
+>      }
 
-`
 ## HTTP Status Code500
 * ### INTERNAL_SERVER_ERROR
 > `
