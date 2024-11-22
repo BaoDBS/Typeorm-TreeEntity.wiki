@@ -5,11 +5,11 @@ Create building or location information
 * **URL**: {{API Endpoint}}/building
 * **HTTP Method**: POST
 ## Body
-* The case when creating a building (root node)
+* Case 1: The case when creating a building (root node)
 `{
     "buildingName": "A"
 }`
-* The case of creating a location as a descendant of a building (root node)
+* Case 2:The case of creating a location as a descendant of a building (root node)
 `
 {
    "locationName": "Level 1",
@@ -18,7 +18,7 @@ Create building or location information
    "parentNameBuilding": "A"
 }
 `
-* The case when creating a position that is a descendant of another position
+* Case 3:The case when creating a position that is a descendant of another position
 `
 {
     "locationName": "Level 1 Lobby",
@@ -45,3 +45,50 @@ Create building or location information
 }
 `
 # Response error
+* HTTP Status Code
+## 400
+### buildingName exist
+`
+{
+    "message": {
+        "code": "BUILDING_NAME_EXIST",
+        "message": "buildingName exist"
+    }
+}
+`
+### locationName, locationNumber, area should not be empty
+`
+{
+    "message": {
+        "code": "BAD_REQUEST",
+        "message": "locationName, locationNumber, area should not be empty"
+    }
+}
+`
+### parentNameBuilding, parentNumberLocation should not be empty
+`
+{
+    "message": {
+        "code": "BAD_REQUEST",
+        "message": "parentNameBuilding, parentNumberLocation should not be empty"
+    }
+}
+`
+### buildingName does not exist when creating in case 2
+`
+{
+    "message": {
+        "code": "BUILDING_NAME_DOES_NOT_EXIST",
+        "message": "buildingName does not exist"
+    }
+}
+`
+### locationNumber does not exist when creating in case 3
+`
+{
+    "message": {
+        "code": "LOCATION_NUMBER_DOES_NOT_EXIST",
+        "message": "locationNumber does not exist"
+    }
+}
+`
