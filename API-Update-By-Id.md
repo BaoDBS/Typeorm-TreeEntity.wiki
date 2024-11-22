@@ -56,7 +56,7 @@
 >     "statusCode": 400 
 >      }
 
-## HTTP Status Code500
+## HTTP Status Code 500
 * ### INTERNAL_SERVER_ERROR
 > `
 > {
