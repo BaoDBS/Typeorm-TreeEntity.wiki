@@ -91,3 +91,13 @@
 >     }
 > }
 > `
+## HTTP Status Code500
+* ### INTERNAL_SERVER_ERROR
+> `
+> {
+>     "message": {
+>         "code": "INTERNAL_SERVER_ERROR",
+>         "message": "INTERNAL_SERVER_ERROR"
+>     }
+> }
+> `
