@@ -4,7 +4,7 @@
 # Request
 * **URL**: {{API Endpoint}}/building
 * **HTTP Method**: POST
-## Body
+* ## Body
 * Case 1: The case when creating a building (root node)
  > `{
  >     "buildingName": "A"
@@ -38,7 +38,7 @@
 > `
 # Response success
 
-## Body
+* ## Body
 `
 {
     "result": true
